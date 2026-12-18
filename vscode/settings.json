@@ -35,6 +35,7 @@
 
     },
     "terminal.integrated.inheritEnv": false,
+    "terminal.integrated.macOptionIsMeta": true,
     "explorer.confirmDragAndDrop": false,
     "editor.fontSize": 16,
     "workbench.startupEditor": "none",

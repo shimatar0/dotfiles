@@ -48,9 +48,16 @@ mkdir -p $HOME/.config/tmux
 ln -snfv "$DOTPATH/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
 
 echo '***************************************************'
-echo ' Install sheldon plugins'
+echo ' Install shell tools'
 echo '***************************************************'
-brew install sheldon
+brew install sheldon fzf zoxide atuin
+
+mkdir -p -m 700 "$HOME/.atuin"
+if [ ! -e "$HOME/.atuin/config.toml" ] && [ ! -L "$HOME/.atuin/config.toml" ]; then
+  ln -s "$DOTPATH/atuin/config.toml" "$HOME/.atuin/config.toml"
+fi
+
+bash "$DOTPATH/emacs/install.sh"
 
 echo '---------------------------------------------------'
 echo ' Dotfiles setup complete!'

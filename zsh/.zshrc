@@ -42,15 +42,6 @@ source $HOME/.cargo/env
 # e.g. uv
 export PATH="$HOME/.local/bin:$PATH"
 
-# fzf history
-function fzf-select-history() {
-    BUFFER=$(history | fzf --query "$LBUFFER" --reverse)
-    CURSOR=$#BUFFER
-    zle reset-prompt
-}
-zle -N fzf-select-history
-bindkey '^r' fzf-select-history
-
 # Added by Antigravity
 export PATH="/Users/ka/.antigravity/antigravity/bin:$PATH"
 
@@ -73,6 +64,20 @@ export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
 autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
+
+# Ctrl+T inserts paths, Alt+C changes directories.
+if command -v fzf >/dev/null; then
+  source <(fzf --zsh)
+fi
+
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh)"
+fi
+
+# Load after fzf so Atuin takes Ctrl+R when available.
+if command -v atuin >/dev/null; then
+  eval "$(atuin init zsh)"
+fi
 
 autoload -Uz add-zsh-hook
 _reset_term_modes() {

@@ -1,0 +1,11 @@
+# Keep history local and leave updates to Homebrew.
+auto_sync = false
+update_check = false
+
+# Edit the selected command before running it.
+enter_accept = false
+bind_up_arrow = false
+bind_ai_resume = false
+
+[sync]
+mode = "off"
