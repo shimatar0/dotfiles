@@ -15,7 +15,9 @@ alias kn='kubectl config set-context --current --namespace '
 alias py='python3'
 alias vi='nvim'
 
-alias anti='open -a Antigravity'
+if [[ $OSTYPE == darwin* ]]; then
+  alias anti='open -a Antigravity'
+fi
 
 # history
 HISTFILE=~/.zsh_history
@@ -26,34 +28,21 @@ setopt share_history
 setopt auto_pushd
 setopt pushd_ignore_dups
 
-# zsh-autosuggestions color
-export TERM=xterm-256color
+# Set PATH before loading plugins, including in non-login terminal sessions.
+typeset -U path fpath
+if [[ $OSTYPE == darwin* && -d /opt/homebrew/bin ]]; then
+  path+=(/opt/homebrew/bin /opt/homebrew/sbin)
+fi
+if [[ -r "$HOME/.cargo/env" ]]; then
+  source "$HOME/.cargo/env"
+fi
+export GOPATH="${GOPATH:-$HOME/go}"
+path=("$HOME/.local/bin" "$HOME/.opencode/bin" "$HOME/.antigravity/antigravity/bin"
+      "$HOME/.volta/bin" $path /usr/local/go/bin "$GOPATH/bin")
 
-# plugins
-eval "$(sheldon source)"
-
-# golang
-export PATH=$PATH:/usr/local/go/bin
-export PATH=$PATH:$gopath/bin
-
-# Rust
-source $HOME/.cargo/env
-
-# e.g. uv
-export PATH="$HOME/.local/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/ka/.antigravity/antigravity/bin:$PATH"
-
-# go env
-export GOPATH=$HOME/go
-export PATH=$PATH:$GOPATH/bin
-
-# Added by Antigravity
-export PATH="/Users/shimataro/.antigravity/antigravity/bin:$PATH"
-
-# opencode
-export PATH="$HOME/.opencode/bin:$PATH"
+if command -v sheldon >/dev/null; then
+  eval "$(sheldon source)"
+fi
 
 if command -v mise >/dev/null; then
   eval "$(mise activate zsh)"
@@ -67,7 +56,7 @@ autoload -Uz compinit && compinit -C
 
 # Ctrl+T inserts paths, Alt+C changes directories.
 if command -v fzf >/dev/null; then
-  source <(fzf --zsh)
+  source <(fzf --zsh 2>/dev/null)
 fi
 
 if command -v zoxide >/dev/null; then
