@@ -60,3 +60,28 @@ export PATH=$PATH:$GOPATH/bin
 
 # Added by Antigravity
 export PATH="/Users/shimataro/.antigravity/antigravity/bin:$PATH"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+if command -v mise >/dev/null; then
+  eval "$(mise activate zsh)"
+fi
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+
+autoload -Uz add-zsh-hook
+_reset_term_modes() {
+  printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l'  # マウス
+  printf '\e[<99u'                                         # kitty keyboard
+}
+add-zsh-hook precmd _reset_term_modes
+
+# Local credentials
+if [[ -r "$HOME/.config/zsh/secrets.zsh" ]]; then
+  source "$HOME/.config/zsh/secrets.zsh"
+fi

@@ -20,6 +20,7 @@ nvim/lazy/
 *.tmp
 *.cache
 *.bak
+zsh/.zshrc.bak.*
 
 # Node.js (if used in future)
 node_modules/
